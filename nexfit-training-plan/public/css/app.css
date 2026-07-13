@@ -1,0 +1,997 @@
+/* ═══════════════════════════════════════════════════════════
+   NexFit — Unified Stylesheet
+   Covers: index.php · training-plan.php · booking.php
+           profile.php · staff-dashboard.php · trainers.php
+   Base: Bootstrap 5.3 + custom overrides
+═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+
+/* ── 1. DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+    /* Brand colours */
+    --amber:          #F0A500;
+    --amber-dark:     #C98A00;
+    --amber-pale:     #FAD27A;
+    --amber-light:    #FFF8E8;
+    --orange-accent:  #D95F00;
+
+    /* Surfaces */
+    --sidebar:        #1A1A1A;
+    --sidebar-hover:  #2A2A2A;
+    --charcoal:       #2C2C2C;
+    --bg-page:        #F5F1EB;
+    --bg-card:        #FFFFFF;
+    --bg-tint:        #FBF7F0;
+    --bg-tint-deep:   #F0E8D8;
+
+    /* Text */
+    --text-dark:      #1A1209;
+    --text-body:      #2E2416;
+    --text-muted:     #7A6A54;
+    --text-on-dark:   #EAD9BE;
+    --text-label:     #5A4E3A;
+
+    /* Borders */
+    --border:         #E2D5BF;
+    --border-strong:  #C8B28A;
+
+    /* Feedback */
+    --success:        #2E7D4F;
+    --success-bg:     #E8F5EE;
+    --warning:        #B06E00;
+    --warning-bg:     #FFF4D9;
+    --danger:         #B83232;
+    --danger-bg:      #FDECEA;
+    --info:           #1D5FA5;
+    --info-bg:        #E8F0FB;
+
+    /* Locked / disabled */
+    --locked-bg:      #F5F5F5;
+    --locked-border:  #DEDEDE;
+    --locked-text:    #AAAAAA;
+
+    /* Radius */
+    --radius-sm:      0.4rem;
+    --radius:         0.55rem;
+    --radius-lg:      0.85rem;
+
+    /* Shadows */
+    --shadow-xs:      0 1px 3px rgba(30,18,0,0.06);
+    --shadow-sm:      0 2px 8px rgba(30,18,0,0.08);
+    --shadow-md:      0 6px 20px rgba(30,18,0,0.11);
+
+    /* Legacy aliases (used by old PHP inline styles) */
+    --primary-color:  var(--amber);
+    --success-color:  var(--success);
+    --dark-bg:        var(--sidebar);
+    --light-bg:       var(--bg-tint);
+    --border-color:   var(--border);
+    --text-light:     var(--text-muted);
+    --border-radius:  var(--radius);
+    --box-shadow-lg:  var(--shadow-md);
+}
+
+/* ── 2. BASE ──────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-body);
+    background: var(--bg-page);
+    line-height: 1.65;
+    font-size: 15px;
+    min-height: 100vh;
+}
+
+a { color: var(--amber-dark); text-decoration: none; }
+a:hover { color: var(--amber); }
+
+/* ── 3. TYPOGRAPHY HELPERS ────────────────────────────────── */
+.font-bebas { font-family: 'Bebas Neue', sans-serif; }
+
+.section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--amber-dark);
+    margin-bottom: 0.35rem;
+    display: block;
+}
+.section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 1.5px;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* ── 4. NAVIGATION ────────────────────────────────────────── */
+
+/* ── 4a. Bootstrap navbar (index.php) ── */
+.navbar-custom {
+    background: var(--sidebar) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    padding: 0 1.5rem;
+    min-height: 58px;
+}
+.navbar-custom .navbar-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 3px;
+    color: var(--amber) !important;
+    transition: color 0.18s;
+}
+.navbar-custom .navbar-brand:hover { color: var(--amber-pale) !important; }
+.navbar-custom .nav-link {
+    color: #A89880 !important;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: var(--radius-sm);
+    transition: background 0.18s, color 0.18s;
+}
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    background: var(--sidebar-hover);
+    color: var(--amber-pale) !important;
+}
+.navbar-toggler { border-color: #444; }
+.navbar-toggler-icon { filter: invert(0.6); }
+
+/* ── 4b. Legacy nav (booking.php · profile.php · etc.) ── */
+nav {
+    background: var(--sidebar);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 58px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 3px;
+    color: var(--amber);
+    text-decoration: none;
+}
+nav ul {
+    display: flex;
+    gap: 0.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+nav ul a {
+    color: #A89880;
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0.35rem 0.82rem;
+    border-radius: var(--radius-sm);
+    transition: background 0.18s, color 0.18s;
+    display: block;
+}
+nav ul a:hover,
+nav ul a.active {
+    background: var(--sidebar-hover);
+    color: var(--amber-pale);
+}
+
+/* ── 5. PAGE HEADER (legacy .header + Bootstrap .page-header) */
+.header,
+.page-header {
+    background: var(--charcoal);
+    color: var(--text-on-dark);
+    padding: 3rem 1.25rem 2.75rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+.header::after,
+.page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--amber), var(--orange-accent), var(--amber), transparent);
+}
+.header h1,
+.page-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 3px;
+    color: var(--amber-pale);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+.header p,
+.page-header p {
+    font-size: 1rem;
+    color: #C8B498;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* ── 6. CONTAINER ─────────────────────────────────────────── */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* main padding when no Bootstrap is loaded */
+main { padding: 2rem 0 3rem; }
+
+/* ── 7. GRID (legacy) ─────────────────────────────────────── */
+.grid   { display: grid; gap: 1.5rem; }
+.grid-1 { grid-template-columns: 1fr; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* ── 8. CARDS ─────────────────────────────────────────────── */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.card-header {
+    background: var(--bg-tint);
+    border-bottom: 1px solid var(--border);
+    padding: 1.1rem 1.4rem;
+}
+.card-body { padding: 1.35rem 1.4rem; }
+.card-footer {
+    background: var(--bg-tint);
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.4rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+    margin: 0 0 0.1rem;
+}
+.card-subtitle { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+/* Bootstrap card overrides */
+.card.card { border-radius: var(--radius-lg); }
+
+
+.form-group { margin-bottom: 1.4rem; }
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-label);
+    margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-tint);
+    transition: border-color 0.18s, box-shadow 0.18s;
+    line-height: 1.5;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(240,165,0,0.15);
+    background: #fff;
+}
+
+textarea { resize: vertical; min-height: 110px; }
+
+/* Bootstrap form overrides */
+.form-control,
+.form-select {
+    background-color: var(--bg-tint);
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+}
+.form-control:focus,
+.form-select:focus {
+    background-color: #fff;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(240,165,0,0.15);
+    color: var(--text-dark);
+}
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-label);
+    margin-bottom: 0.3rem;
+}
+.form-check-input:checked {
+    background-color: var(--amber);
+    border-color: var(--amber-dark);
+}
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(240,165,0,0.2);
+}
+
+/* ── 10. CHECKBOXES & RADIOS (legacy) ────────────────────── */
+.checkbox-group,
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+.checkbox-item,
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-body);
+    font-weight: 500;
+    padding: 0.1rem 0;
+}
+.checkbox-item input[type="checkbox"],
+.radio-item input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--amber);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ── 11. BUTTONS ──────────────────────────────────────────── */
+
+/* Primary (legacy) */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.35rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.18s, box-shadow 0.18s, transform 0.15s, color 0.18s;
+    line-height: 1.5;
+}
+.btn-primary {
+    background: var(--amber);
+    color: var(--text-dark);
+    box-shadow: 0 2px 8px rgba(240,165,0,0.25);
+}
+.btn-primary:hover {
+    background: var(--amber-dark);
+    color: var(--text-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(201,138,0,0.3);
+}
+.btn-secondary {
+    background: var(--charcoal);
+    color: var(--text-on-dark);
+}
+.btn-secondary:hover {
+    background: var(--sidebar);
+    color: var(--text-on-dark);
+    transform: translateY(-1px);
+}
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+.btn-danger:hover { background: #8E2020; color: #fff; transform: translateY(-1px); }
+
+.btn-lg { padding: 0.75rem 2rem; font-size: 1rem; }
+.btn-sm { padding: 0.35rem 0.8rem; font-size: 0.82rem; }
+.btn-block { width: 100%; display: block; }
+.btn-sm.btn-block { width: 100%; }
+
+.mt-2 { margin-top: 1rem !important; }
+.mt-3 { margin-top: 1.5rem !important; }
+
+/* Bootstrap button overrides */
+.btn-amber {
+    background-color: var(--amber);
+    color: var(--text-dark);
+    font-weight: 700;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.18s, box-shadow 0.18s, transform 0.15s;
+}
+.btn-amber:hover,
+.btn-amber:focus {
+    background-color: var(--amber-dark);
+    color: var(--text-dark);
+    box-shadow: 0 4px 14px rgba(201,138,0,0.32);
+    transform: translateY(-1px);
+}
+.btn-dark-custom {
+    background-color: var(--charcoal);
+    color: var(--text-on-dark);
+    font-weight: 700;
+    border: none;
+    font-family: 'Inter', sans-serif;
+}
+.btn-dark-custom:hover {
+    background-color: var(--sidebar);
+    color: var(--text-on-dark);
+    transform: translateY(-1px);
+}
+
+/* ── 12. BADGES ───────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+.badge-success { background: var(--success-bg); color: #1A4731; border: 1px solid #A8D8B8; }
+.badge-warning { background: var(--warning-bg); color: #5C3500; border: 1px solid #E8C070; }
+.badge-danger  { background: var(--danger-bg);  color: #6B1919; border: 1px solid #EDAAAA; }
+.badge-info    { background: var(--info-bg);     color: #123D6A; border: 1px solid #A8C4E8; }
+
+/* Bootstrap badge overrides */
+.badge-amber    { background: var(--amber); color: var(--text-dark); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.4px; }
+.badge-charcoal { background: var(--charcoal); color: var(--amber-pale); font-weight: 700; font-size: 0.72rem; }
+
+/* ── 13. ALERTS ───────────────────────────────────────────── */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    border-left: 4px solid transparent;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+.alert-success { background: var(--success-bg); color: #1A4731; border-left-color: var(--success); }
+.alert-warning { background: var(--warning-bg); color: #5C3500; border-left-color: var(--amber); }
+.alert-danger  { background: var(--danger-bg);  color: #6B1919; border-left-color: var(--danger); }
+.alert-info    { background: var(--info-bg);     color: #123D6A; border-left-color: var(--info); }
+
+/* Bootstrap alert overrides */
+.alert-amber {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber);
+    color: #5A3200;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.alert-success-custom {
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+    color: #1A4731;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ── 14. TABLES ───────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+thead { background: var(--bg-tint-deep); }
+th {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-label);
+    border-bottom: 2px solid var(--border-strong);
+}
+td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-body);
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+tbody tr:hover td { background: var(--bg-tint); }
+
+/* Bootstrap table overrides */
+.table { --bs-table-bg: var(--bg-card); }
+.table thead th {
+    background: var(--bg-tint-deep);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-label);
+    border-bottom: 2px solid var(--border-strong);
+}
+.table td { color: var(--text-body); border-color: var(--border); vertical-align: middle; }
+.table tbody tr:hover td { background: var(--bg-tint); }
+
+/* ── 15. TRAINER CARDS ────────────────────────────────────── */
+.trainer-card {
+    text-align: center;
+    border-radius: var(--radius-lg);
+}
+.trainer-avatar {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem;
+    margin: 0 auto 0.9rem;
+    border: 2px solid var(--border);
+}
+.trainer-card.sophia .trainer-avatar  { background: #FFF3E0; border-color: var(--amber); }
+.trainer-card.ethan  .trainer-avatar  { background: #EEEBE6; border-color: #6A5C48; }
+.trainer-card.camille .trainer-avatar { background: #FFF8E8; border-color: var(--amber); }
+.trainer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+    margin-bottom: 0.15rem;
+}
+.trainer-specialty {
+    font-size: 0.72rem;
+    color: var(--amber-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 0.4rem;
+}
+.trainer-rating { color: var(--amber); font-size: 0.85rem; margin-bottom: 0.4rem; }
+.trainer-bio    { font-size: 0.85rem; color: var(--text-muted); }
+
+/* ── 16. FEATURE ICON BOX ────────────────────────────────── */
+.feature-icon {
+    width: 38px; height: 38px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tint-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* ── 17. CTA BANNER ──────────────────────────────────────── */
+.cta-banner {
+    background: var(--charcoal);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-left: 4px solid var(--amber);
+}
+.cta-banner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.1rem;
+    letter-spacing: 2px;
+    color: var(--amber-pale);
+    margin-bottom: 0.6rem;
+}
+.cta-banner p { color: #A89070; font-size: 0.95rem; max-width: 440px; margin: 0 auto 1.5rem; }
+
+/* ── 18. PLAN DOCUMENT (training-plan.php) ───────────────── */
+
+/* Plan cover/header bar */
+.plan-cover {
+    background: var(--sidebar);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid var(--amber);
+}
+.plan-cover h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 2px;
+    color: var(--amber-pale);
+    margin-bottom: 0.6rem;
+}
+.plan-cover-meta span {
+    display: block;
+    font-size: 0.86rem;
+    color: #B8A080;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+}
+.plan-cover-meta strong { color: #EAD9BE; font-weight: 600; }
+.plan-cover-badge {
+    background: var(--amber);
+    color: var(--text-dark);
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Full plan document (PDF-mirrored layout) */
+.plan-doc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+.plan-doc-topbar {
+    background: var(--charcoal);
+    padding: 1.5rem 2rem;
+    border-bottom: 3px solid var(--amber);
+}
+.plan-doc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 2.5px;
+    color: var(--amber-pale);
+    margin-bottom: 0.75rem;
+}
+.plan-doc-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.5rem 2rem;
+}
+.plan-doc-meta-item { font-size: 0.85rem; color: #B0A08A; font-weight: 600; }
+.plan-doc-meta-item strong { color: var(--amber-pale); font-weight: 800; }
+
+/* Section wrappers inside the doc */
+.plan-section-wrap { padding: 0 2rem; }
+
+.plan-section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 0 0.6rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 0.25rem;
+}
+.plan-section-title-row h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--text-dark);
+    margin: 0;
+}
+.section-pill {
+    margin-left: auto;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.18rem 0.65rem;
+    border-radius: 999px;
+}
+.pill-pre  { background: var(--amber-light); color: #7A5500; border: 1px solid #EDD9A0; }
+.pill-post { background: var(--success-bg);  color: #1A5C35; border: 1px solid #A8D8B8; }
+.pill-lock { background: #F0F0F0; color: #AAAAAA; border: 1px solid #DCDCDC; }
+
+/* Plan bullet lists */
+.plan-bullets {
+    list-style: none;
+    padding: 0.75rem 0 1.5rem;
+    margin: 0;
+}
+.plan-bullets li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #F2EAD8;
+    font-size: 0.95rem;
+    color: var(--text-body);
+    line-height: 1.65;
+    animation: fadeUp 0.35s ease both;
+}
+.plan-bullets li:last-child { border-bottom: none; }
+
+.bullet-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.48rem;
+}
+.dot-pre  { background: var(--amber); }
+.dot-post { background: var(--success); }
+
+.plan-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 0 2rem;
+}
+
+/* Locked post-section */
+.plan-locked-body {
+    padding: 2rem;
+    text-align: center;
+}
+.lock-icon-wrap {
+    width: 64px; height: 64px;
+    background: #F0F0F0;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1rem;
+    color: #AAAAAA;
+}
+.lock-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+    color: #AAAAAA;
+    margin-bottom: 0.4rem;
+}
+.lock-desc {
+    font-size: 0.88rem;
+    color: #AAAAAA;
+    font-weight: 600;
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Older plan section style (used by some views) */
+.plan-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+}
+.plan-section-header {
+    display: flex; align-items: center; gap: 0.85rem;
+    padding: 0.85rem 1.4rem;
+    background: var(--bg-tint-deep);
+    border-bottom: 1px solid var(--border);
+}
+.plan-section-icon {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--amber); color: var(--text-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+}
+.plan-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 1.2px; color: var(--text-dark);
+}
+.plan-section-subtitle { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; margin-top: 0.03rem; }
+.plan-list { padding: 0.5rem 1.4rem 0.75rem; }
+.plan-list-item {
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.plan-list-item:last-child { border-bottom: none; }
+.plan-bullet {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--amber); flex-shrink: 0; margin-top: 0.5rem;
+}
+.plan-item-text { font-size: 0.9rem; color: var(--text-body); line-height: 1.7; }
+
+/* ── 19. PROFILE CHIPS ────────────────────────────────────── */
+.profile-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.p-chip {
+    background: var(--amber-light);
+    border: 1px solid #EDD9A0;
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-body);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.p-chip .chip-label {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* ── 20. TRAINER BANNER (training-plan.php) ──────────────── */
+.trainer-banner-dark {
+    background: var(--charcoal);
+    border-radius: var(--radius);
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    border-left: 4px solid var(--amber);
+}
+.trainer-banner-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 1.5px;
+    color: var(--amber-pale);
+    line-height: 1.1;
+}
+.trainer-banner-spec {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--orange-accent);
+    margin-top: 0.1rem;
+}
+.trainer-banner-reason { font-size: 0.82rem; color: #9A8A72; margin-top: 0.15rem; }
+
+/* ── 21. STEP INDICATOR ───────────────────────────────────── */
+.step-indicator {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; margin-bottom: 2rem; flex-wrap: wrap;
+}
+.step-dot {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.4rem; flex: 1; min-width: 90px; max-width: 160px;
+    position: relative;
+}
+.step-dot:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 18px; left: 60%; right: -40%;
+    height: 2px; background: var(--border); z-index: 0;
+}
+.step-dot.done:not(:last-child)::after { background: var(--amber); }
+.step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg-tint-deep); border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    position: relative; z-index: 1; transition: all 0.25s;
+}
+.step-dot.active .step-num { background: var(--amber); border-color: var(--amber-dark); color: var(--text-dark); }
+.step-dot.done   .step-num { background: var(--success); border-color: #235E3B; color: #fff; }
+.step-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-align: center; }
+.step-dot.active .step-label { color: var(--amber-dark); font-weight: 700; }
+
+/* ── 22. STATE BOXES (loading, empty) ────────────────────── */
+.state-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    padding: 3.5rem 2rem;
+    text-align: center;
+}
+.state-icon-lg { font-size: 3.5rem; margin-bottom: 1.1rem; }
+.state-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem; letter-spacing: 1.5px;
+    color: var(--text-dark); margin-bottom: 0.4rem;
+}
+.state-desc { color: var(--text-muted); font-size: 0.96rem; font-weight: 600; }
+
+/* Spinner */
+.spin-ring {
+    width: 56px; height: 56px;
+    border: 5px solid #EAD9B8;
+    border-top-color: var(--amber);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1.25rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bootstrap spinner override */
+.spinner-amber { color: var(--amber); }
+
+/* ── 23. SWEETALERT2 CUSTOM THEME ────────────────────────── */
+.swal-nexfit .swal2-popup     { border-radius: var(--radius-lg); font-family: 'Inter', sans-serif; }
+.swal-nexfit .swal2-title     { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1.5px; font-size: 1.7rem; color: var(--text-dark); }
+.swal-nexfit .swal2-html-container { font-family: 'Inter', sans-serif; color: var(--text-body); font-size: 0.95rem; }
+.swal-nexfit .swal2-confirm   { background: var(--amber) !important; color: var(--text-dark) !important; font-weight: 700 !important; font-family: 'Inter', sans-serif !important; border-radius: var(--radius-sm) !important; }
+.swal-nexfit .swal2-confirm:hover { background: var(--amber-dark) !important; }
+.swal-nexfit .swal2-cancel    { background: var(--charcoal) !important; color: var(--text-on-dark) !important; font-weight: 700 !important; font-family: 'Inter', sans-serif !important; border-radius: var(--radius-sm) !important; }
+.swal-nexfit .swal2-icon.swal2-warning { border-color: var(--amber) !important; color: var(--amber) !important; }
+.swal-nexfit .swal2-icon.swal2-success { border-color: var(--success) !important; }
+.swal-nexfit .swal2-icon.swal2-success [class^=swal2-success-line] { background: var(--success) !important; }
+.swal-nexfit .swal2-icon.swal2-success .swal2-success-ring { border-color: var(--success-bg) !important; }
+.swal-nexfit .swal2-loader    { border-color: var(--amber) transparent var(--amber) transparent !important; }
+
+/* ── 24. FOOTER ───────────────────────────────────────────── */
+footer {
+    background: var(--sidebar);
+    color: #7A6850;
+    text-align: center;
+    padding: 1.6rem 2rem;
+    margin-top: 4rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    border-top: 2px solid #2E2820;
+}
+
+/* ── 25. UTILITY ──────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+.text-amber       { color: var(--amber) !important; }
+.text-muted-custom { color: var(--text-muted) !important; }
+.bg-tint          { background: var(--bg-tint) !important; }
+.bg-tint-deep     { background: var(--bg-tint-deep) !important; }
+.border-amber     { border-color: var(--amber) !important; }
+.fw-700           { font-weight: 700 !important; }
+
+/* ── 26. RESPONSIVE ───────────────────────────────────────── */
+@media (max-width: 768px) {
+    .header h1,
+    .page-header h1    { font-size: 1.9rem; }
+    nav ul             { gap: 0.05rem; }
+    nav ul a           { padding: 0.28rem 0.5rem; font-size: 0.7rem; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .card-footer       { flex-direction: column; }
+    .card-footer .btn  { width: 100%; }
+    .plan-cover        { flex-direction: column !important; }
+    .plan-section-wrap { padding: 0 1rem; }
+    .plan-doc-topbar   { padding: 1.2rem 1rem; }
+    .plan-locked-body  { padding: 1.5rem 1rem; }
+    .plan-divider      { margin: 0 1rem; }
+    .step-dot:not(:last-child)::after { display: none; }
+    table              { font-size: 0.82rem; }
+    th, td             { padding: 0.6rem 0.7rem; }
+}
+
+/* ── 27. PRINT ────────────────────────────────────────────── */
+@media print {
+    nav, footer, .no-print { display: none !important; }
+    body { background: white; font-size: 13px; }
+    .plan-cover { background: #f0f0f0 !important; border: 1px solid #ccc !important; }
+    .plan-doc   { box-shadow: none; border: 1px solid #ccc; }
+    .card       { box-shadow: none; transform: none; }
+}
